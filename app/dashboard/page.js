@@ -33,7 +33,7 @@ export default async function DashboardPage({ searchParams }) {
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Hi {user.name.split(' ')[0]}</h1>
             <p className="mt-1 text-sm text-slate-600">
-              {user.headline || 'Candidate'} {user.location ? `· ${user.location}` : ''}
+              {user.headline || 'Candidate'} {user.location ? '· ' + (user.location) : ''}
             </p>
           </div>
           <Link href="/" className="btn-primary">
@@ -83,7 +83,7 @@ export default async function DashboardPage({ searchParams }) {
                   {applications.map((application) => (
                     <tr key={application.id} className="hover:bg-slate-50">
                       <td className="px-5 py-4">
-                        <Link href={`/jobs/${application.job.id}`} className="font-medium text-slate-900 hover:text-indigo-700">
+                        <Link href={'/jobs/' + (application.job.id)} className="font-medium text-slate-900 hover:text-indigo-700">
                           {application.job.title}
                         </Link>
                         <p className="text-xs text-slate-500">{application.job.location}</p>
@@ -95,7 +95,7 @@ export default async function DashboardPage({ searchParams }) {
                       </td>
                       <td className="px-5 py-4">
                         <a
-                          href={`/api/resume/${application.id}`}
+                          href={'/api/resume/' + (application.id)}
                           target="_blank"
                           rel="noreferrer"
                           className="text-indigo-600 hover:underline"
