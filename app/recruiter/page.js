@@ -45,7 +45,7 @@ export default async function RecruiterDashboard() {
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="Active jobs" value={counts.jobs} hint={`${jobs.length} total posted`} />
+          <StatCard label="Active jobs" value={counts.jobs} hint={(jobs.length) + ' total posted'} />
           <StatCard label="Applicants" value={counts.applicants} />
           <StatCard label="Shortlisted" value={counts.shortlisted} />
           <StatCard label="Hired" value={counts.hired} />
@@ -85,11 +85,11 @@ export default async function RecruiterDashboard() {
                       </td>
                       <td className="px-5 py-4">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${
+                          className={'inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ' + (
                             job.active
                               ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
                               : 'bg-slate-100 text-slate-600 ring-slate-200'
-                          }`}
+                          )}
                         >
                           {job.active ? 'Open' : 'Closed'}
                         </span>
@@ -97,7 +97,7 @@ export default async function RecruiterDashboard() {
                       <td className="px-5 py-4 text-slate-700">{job._count.applications}</td>
                       <td className="px-5 py-4 text-slate-600">{timeAgo(job.createdAt)}</td>
                       <td className="px-5 py-4 text-right">
-                        <Link href={`/recruiter/jobs/${job.id}`} className="text-indigo-600 hover:underline">
+                        <Link href={'/recruiter/jobs/' + (job.id)} className="text-indigo-600 hover:underline">
                           Manage
                         </Link>
                       </td>
