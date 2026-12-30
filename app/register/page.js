@@ -28,13 +28,13 @@ export default async function RegisterPage({ searchParams }) {
         <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-sm font-medium">
           <Link
             href="/register?role=CANDIDATE"
-            className={`rounded-lg px-3 py-2 text-center ${!isRecruiter ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}
+            className={'rounded-lg px-3 py-2 text-center ' + (!isRecruiter ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600')}
           >
             I am a candidate
           </Link>
           <Link
             href="/register?role=RECRUITER"
-            className={`rounded-lg px-3 py-2 text-center ${isRecruiter ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}
+            className={'rounded-lg px-3 py-2 text-center ' + (isRecruiter ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600')}
           >
             I am a recruiter
           </Link>
