@@ -44,7 +44,7 @@ export default async function JobPage({ params, searchParams }) {
                 <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{job.title}</h1>
                 <p className="mt-1 text-slate-600">
                   {job.company.name}
-                  {job.company.industry ? ` · ${job.company.industry}` : ''}
+                  {job.company.industry ? ' · ' + (job.company.industry) : ''}
                 </p>
               </div>
               {!job.active && (
@@ -110,7 +110,7 @@ export default async function JobPage({ params, searchParams }) {
                   <p className="text-sm text-slate-600">
                     Sign in as a candidate to apply. One profile, one resume, every application tracked.
                   </p>
-                  <Link href={`/login?next=/jobs/${job.id}`} className="btn-primary w-full">
+                  <Link href={'/login?next=/jobs/' + (job.id)} className="btn-primary w-full">
                     Sign in to apply
                   </Link>
                   <Link href="/register?role=CANDIDATE" className="btn-secondary w-full">
