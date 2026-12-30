@@ -4,10 +4,12 @@ import { getCurrentUser } from '../lib/auth';
 import { EMPLOYMENT_TYPES } from '../lib/constants';
 import SiteHeader from '../components/SiteHeader';
 import JobCard from '../components/JobCard';
+import { ensureSeeded } from '../lib/bootstrap';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage({ searchParams }) {
+  await ensureSeeded();
   const user = await getCurrentUser();
   const q = (searchParams.q || '').trim();
   const location = (searchParams.location || '').trim();
