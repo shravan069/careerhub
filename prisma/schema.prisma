@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CANDIDATE
+  RECRUITER
+}
+
+enum Stage {
+  APPLIED
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  role         Role          @default(CANDIDATE)
+  headline     String?
+  location     String?
+  createdAt    DateTime      @default(now())
+
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id])
+
+  jobs         Job[]
+  applications Application[]
+}
+
+model Company {
+  id       String  @id @default(cuid())
+  name     String  @unique
+  industry String?
+  website  String?
+  about    String?
+
+  users User[]
+  jobs  Job[]
+}
+
+model Job {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  location       String
+  workMode       String   @default("On-site")
+  employmentType String   @default("Full-time")
+  category       String   @default("Engineering")
+  salaryRange    String?
+  experience     String?
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id])
+
+  recruiterId String
+  recruiter   User   @relation(fields: [recruiterId], references: [id])
+
+  applications Application[]
+
+  @@index([createdAt])
+  @@index([companyId])
+}
+
+model Application {
+  id         String   @id @default(cuid())
+  note       String?
+  resumeName String
+  resumePath String
+  stage      Stage    @default(APPLIED)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  jobId String
+  job   Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  candidateId String
+  candidate   User   @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, candidateId])
+  @@index([candidateId])
+}
