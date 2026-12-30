@@ -45,7 +45,7 @@ export async function GET(_request, { params }) {
     return new NextResponse(file, {
       headers: {
         'Content-Type': type,
-        'Content-Disposition': `inline; filename="${encodeURIComponent(application.resumeName)}"`,
+        'Content-Disposition': 'inline; filename="' + (encodeURIComponent(application.resumeName)) + '"',
         'Cache-Control': 'private, no-store',
       },
     });
