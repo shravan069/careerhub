@@ -4,7 +4,7 @@ import { timeAgo } from '../lib/constants';
 export default function JobCard({ job }) {
   return (
     <Link
-      href={`/jobs/${job.id}`}
+      href={'/jobs/' + (job.id)}
       className="card group block p-5 transition hover:border-indigo-300 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-4">
@@ -14,7 +14,7 @@ export default function JobCard({ job }) {
           </h3>
           <p className="mt-0.5 text-sm text-slate-600">
             {job.company.name}
-            {job.company.industry ? ` · ${job.company.industry}` : ''}
+            {job.company.industry ? ' · ' + (job.company.industry) : ''}
           </p>
         </div>
         <span className="chip shrink-0">{job.employmentType}</span>
