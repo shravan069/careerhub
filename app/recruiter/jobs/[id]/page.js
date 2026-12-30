@@ -48,7 +48,7 @@ export default async function RecruiterJobPage({ params, searchParams }) {
             <p className="mt-1 text-xs text-slate-500">Posted {formatDate(job.createdAt)}</p>
           </div>
           <div className="flex items-center gap-2">
-            <Link href={`/jobs/${job.id}`} className="btn-secondary">
+            <Link href={'/jobs/' + (job.id)} className="btn-secondary">
               View public page
             </Link>
             <form action={toggleJobAction}>
@@ -102,11 +102,11 @@ export default async function RecruiterJobPage({ params, searchParams }) {
                       <p className="font-medium text-slate-900">{application.candidate.name}</p>
                       <p className="text-sm text-slate-600">
                         {application.candidate.email}
-                        {application.candidate.headline ? ` · ${application.candidate.headline}` : ''}
+                        {application.candidate.headline ? ' · ' + (application.candidate.headline) : ''}
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
                         Applied {formatDate(application.createdAt)}
-                        {application.candidate.location ? ` · ${application.candidate.location}` : ''}
+                        {application.candidate.location ? ' · ' + (application.candidate.location) : ''}
                       </p>
                       {application.note && (
                         <p className="mt-3 max-w-2xl rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
@@ -118,7 +118,7 @@ export default async function RecruiterJobPage({ params, searchParams }) {
                     <div className="flex flex-col items-end gap-3">
                       <StageBadge stage={application.stage} />
                       <a
-                        href={`/api/resume/${application.id}`}
+                        href={'/api/resume/' + (application.id)}
                         target="_blank"
                         rel="noreferrer"
                         className="text-sm text-indigo-600 hover:underline"
@@ -131,7 +131,7 @@ export default async function RecruiterJobPage({ params, searchParams }) {
                           name="stage"
                           defaultValue={application.stage}
                           className="input w-36 py-1.5 text-xs"
-                          aria-label={`Stage for ${application.candidate.name}`}
+                          aria-label={'Stage for ' + (application.candidate.name)}
                         >
                           {STAGES.map((stage) => (
                             <option key={stage} value={stage}>
