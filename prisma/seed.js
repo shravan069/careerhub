@@ -634,7 +634,7 @@ const applications = [
   },
 ];
 
-async function main() {
+async function seed() {
   const passwordHash = await bcrypt.hash(PASSWORD, 10);
 
   for (const company of companies) {
@@ -719,11 +719,15 @@ async function main() {
   console.log(`Demo logins: candidate@careerhub.dev / recruiter@careerhub.dev — password ${PASSWORD}`);
 }
 
-main()
-  .catch((error) => {
-    console.error(error);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+if (require.main === module) {
+  seed()
+    .catch((error) => {
+      console.error(error);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}
+
+module.exports = { seed };
