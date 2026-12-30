@@ -32,18 +32,18 @@ export async function registerAction(formData) {
   const location = str(formData, 'location');
 
   if (!name || !email || !password) {
-    redirect(`/register?role=${role}&error=${encodeURIComponent('Name, email and password are required.')}`);
+    redirect('/register?role=' + (role) + '&error=' + (encodeURIComponent('Name, email and password are required.')));
   }
   if (password.length < 8) {
-    redirect(`/register?role=${role}&error=${encodeURIComponent('Password must be at least 8 characters.')}`);
+    redirect('/register?role=' + (role) + '&error=' + (encodeURIComponent('Password must be at least 8 characters.')));
   }
   if (role === 'RECRUITER' && !companyName) {
-    redirect(`/register?role=${role}&error=${encodeURIComponent('Company name is required for recruiter accounts.')}`);
+    redirect('/register?role=' + (role) + '&error=' + (encodeURIComponent('Company name is required for recruiter accounts.')));
   }
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    redirect(`/register?role=${role}&error=${encodeURIComponent('An account with that email already exists.')}`);
+    redirect('/register?role=' + (role) + '&error=' + (encodeURIComponent('An account with that email already exists.')));
   }
 
   let companyId = null;
@@ -81,8 +81,8 @@ export async function loginAction(formData) {
   const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
 
   if (!ok) {
-    const target = next ? `/login?next=${encodeURIComponent(next)}` : '/login';
-    redirect(`${target}${target.includes('?') ? '&' : '?'}error=${encodeURIComponent('Email or password is incorrect.')}`);
+    const target = next ? '/login?next=' + (encodeURIComponent(next)) : '/login';
+    redirect((target) + (target.includes('?') ? '&' : '?') + 'error=' + (encodeURIComponent('Email or password is incorrect.')));
   }
 
   await setSessionCookie(user.id);
@@ -99,12 +99,12 @@ export async function applyAction(formData) {
   const user = await getCurrentUser();
   const jobId = str(formData, 'jobId');
 
-  if (!user) redirect(`/login?next=${encodeURIComponent(`/jobs/${jobId}`)}`);
-  if (user.role !== 'CANDIDATE') redirect(`/jobs/${jobId}?error=${encodeURIComponent('Only candidate accounts can apply.')}`);
+  if (!user) redirect('/login?next=' + encodeURIComponent('/jobs/' + jobId));
+  if (user.role !== 'CANDIDATE') redirect('/jobs/' + (jobId) + '?error=' + (encodeURIComponent('Only candidate accounts can apply.')));
 
   const note = str(formData, 'note');
   const resume = formData.get('resume');
-  const fail = (message) => redirect(`/jobs/${jobId}?error=${encodeURIComponent(message)}`);
+  const fail = (message) => redirect('/jobs/' + (jobId) + '?error=' + (encodeURIComponent(message)));
 
   if (!resume || typeof resume === 'string' || !resume.name) {
     fail('Please attach your resume (PDF, DOC or DOCX, up to 5 MB).');
@@ -121,11 +121,11 @@ export async function applyAction(formData) {
     where: { jobId_candidateId: { jobId, candidateId: user.id } },
   });
   if (existing) {
-    redirect(`/jobs/${jobId}?error=${encodeURIComponent('You have already applied for this job.')}`);
+    redirect('/jobs/' + (jobId) + '?error=' + (encodeURIComponent('You have already applied for this job.')));
   }
 
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  const storedName = `${crypto.randomUUID()}${ext}`;
+  const storedName = (crypto.randomUUID()) + (ext);
   const bytes = Buffer.from(await resume.arrayBuffer());
   await fs.writeFile(path.join(UPLOAD_DIR, storedName), bytes);
 
@@ -152,12 +152,12 @@ export async function postJobAction(formData) {
   const location = str(formData, 'location');
 
   if (!title || !description || !location) {
-    redirect(`/recruiter/jobs/new?error=${encodeURIComponent('Title, location and description are required.')}`);
+    redirect('/recruiter/jobs/new?error=' + (encodeURIComponent('Title, location and description are required.')));
   }
 
   let companyId = user.companyId;
   if (!companyId) {
-    const companyName = str(formData, 'company') || `${user.name}'s company`;
+    const companyName = str(formData, 'company') || (user.name) + '\'s company';
     const company = await prisma.company.upsert({
       where: { name: companyName },
       update: {},
@@ -184,7 +184,7 @@ export async function postJobAction(formData) {
 
   revalidatePath('/recruiter');
   revalidatePath('/');
-  redirect(`/recruiter/jobs/${job.id}?posted=1`);
+  redirect('/recruiter/jobs/' + (job.id) + '?posted=1');
 }
 
 export async function updateStageAction(formData) {
@@ -201,13 +201,13 @@ export async function updateStageAction(formData) {
   });
 
   if (!application || application.job.recruiterId !== user.id) {
-    redirect(`/recruiter/jobs/${application?.jobId || ''}?error=${encodeURIComponent('Application not found.')}`);
+    redirect('/recruiter/jobs/' + (application?.jobId || '') + '?error=' + (encodeURIComponent('Application not found.')));
   }
 
   await prisma.application.update({ where: { id: applicationId }, data: { stage } });
-  revalidatePath(`/recruiter/jobs/${application.jobId}`);
+  revalidatePath('/recruiter/jobs/' + (application.jobId));
   revalidatePath('/recruiter');
-  redirect(`/recruiter/jobs/${application.jobId}?updated=1`);
+  redirect('/recruiter/jobs/' + (application.jobId) + '?updated=1');
 }
 
 export async function toggleJobAction(formData) {
@@ -220,6 +220,6 @@ export async function toggleJobAction(formData) {
 
   await prisma.job.update({ where: { id: jobId }, data: { active: !job.active } });
   revalidatePath('/recruiter');
-  revalidatePath(`/recruiter/jobs/${jobId}`);
-  redirect(`/recruiter/jobs/${jobId}?updated=1`);
+  revalidatePath('/recruiter/jobs/' + (jobId));
+  redirect('/recruiter/jobs/' + (jobId) + '?updated=1');
 }
