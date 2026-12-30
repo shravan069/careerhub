@@ -38,28 +38,18 @@ Built with Next.js (App Router), Prisma and PostgreSQL, styled with Tailwind CSS
 
 ## Data model
 
-- `User` — one row per account, with a `role` of `CANDIDATE` or `RECRUITER`
-- `Company` — a recruiter's company; recruiters at the same company share it
-- `Job` — title, description, location, work mode, employment type, category, salary range, owner
-- `Application` — one row per candidate per job (unique constraint), with the uploaded resume, an optional note and a `stage`
+- **User** — one row per account, with a role of CANDIDATE or RECRUITER
+- **Company** — a recruiter's company; recruiters at the same company share it
+- **Job** — title, description, location, work mode, employment type, category, salary range, owner
+- **Application** — one row per candidate per job (unique constraint), with the uploaded resume, an optional note and a stage
 
 ## Running locally
 
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Point DATABASE_URL at a Postgres database
-cp .env.example .env
-# edit .env: DATABASE_URL and SESSION_SECRET
-
-# 3. Create the schema and load demo data
-npx prisma migrate deploy   # or: npx prisma db push
-npm run seed
-
-# 4. Start the app
-npm run dev
-```
+1. Install dependencies: npm install
+2. Point the app at a Postgres database: copy .env.example to .env and set DATABASE_URL and SESSION_SECRET
+3. Create the schema: npx prisma db push
+4. Load demo data: npm run seed
+5. Start it: npm run dev
 
 The app runs on http://localhost:3000.
 
@@ -67,27 +57,25 @@ The app runs on http://localhost:3000.
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Candidate | `candidate@careerhub.dev` | `Demo@1234` |
-| Recruiter | `recruiter@careerhub.dev` | `Demo@1234` |
+| Candidate | candidate@careerhub.dev | Demo@1234 |
+| Recruiter | recruiter@careerhub.dev | Demo@1234 |
 
 The live demo seeds itself on first load with six companies, twelve open roles, six candidates and twelve applications spread across stages.
-
-Seeded recruiters for other companies use `arun.kumar@bluepeak.example.com`, `meera.iyer@kestrel.example.com`, `sana.q@lumenhealth.example.com`, `dev.lead@stackline.example.com` and `hiring@orbitfinancial.example.com` — same password. All seeded candidates use `Demo@1234` too.
 
 ## Deployment
 
 The app is a standard Next.js server and deploys to any Node host with a Postgres database. On Render, for example:
 
-- **Build command:** `npm install && npx prisma generate && npx prisma db push --skip-generate && npm run build`
-- **Start command:** `npm start`
-- **Environment variables:** `DATABASE_URL`, `SESSION_SECRET`
+- Build command: npm install && npx prisma generate && npx prisma db push --skip-generate && npm run build
+- Start command: npm start
+- Environment variables: DATABASE_URL, SESSION_SECRET
 
-The schema is pushed during the build, so a redeploy never wipes data. Seeding runs automatically the first time the app opens against an empty database (it is idempotent), or manually with `npm run seed`.
+The schema is pushed during the build, so a redeploy never wipes data. Seeding runs automatically the first time the app opens against an empty database (it is idempotent), or manually with npm run seed.
 
 ## Known limitations
 
-- **Resume files live on the server's local disk** (`uploads/`). There is no object storage behind them, so on a host with an ephemeral filesystem the uploaded files are lost on redeploy or restart, and applications then show a "file no longer on the server" message. Wiring up S3 or similar would fix this; the schema already stores the file name and path, so only the storage layer would change.
+- **Resume files live on the server's local disk** (uploads/). There is no object storage behind them, so on a host with an ephemeral filesystem the uploaded files are lost on redeploy or restart, and applications then show a "file no longer on the server" message. Wiring up S3 or similar would fix this; the schema already stores the file name and path, so only the storage layer would change.
 - Resume uploads are validated by extension and size, not by scanning file contents.
-- There is no email notification, password reset or email verification flow. Accounts are created and used inside the app.
+- There is no email notification, password reset or email verification flow.
 - No pagination on the job board; it lists the 40 most recent matching roles.
 - Free hosting tiers sleep when idle, so the first request after a quiet period can take up to a minute.
